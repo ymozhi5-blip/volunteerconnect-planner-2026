@@ -1,0 +1,45 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}VolunteerConnect{% endblock %} · Live Shift Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script defer src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">V</span><span>volunteer<span class="brand-light">connect</span><small>LIVE SHIFT PLANNER</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav>
+      <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span>◫</span> Overview</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'shifts' %}active{% endif %}" href="{% url 'shifts' %}"><span>▦</span> Explore shifts</a>
+      <a class="nav-link" href="{% url 'my_schedule' %}"><span>▣</span> My schedule</a>
+      <a class="nav-link" href="{% url 'announcements' %}"><span>◉</span> Announcements</a>
+      {% if user.is_authenticated and user.profile.role != 'VOLUNTEER' or user.is_superuser %}
+      <div class="nav-caption nav-gap">COORDINATION</div>
+      <a class="nav-link" href="{% url 'create_event' %}"><span>＋</span> Create event</a>
+      <a class="nav-link" href="{% url 'create_shift' %}"><span>◷</span> Publish shift</a>
+      <a class="nav-link" href="{% url 'attendance' %}"><span>✓</span> Attendance</a>
+      <a class="nav-link" href="{% url 'audit_log' %}"><span>≡</span> Activity log</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-bottom"><div class="help-card"><span class="help-icon">✦</span><b>Make every hour count.</b><p>Small acts of service create meaningful change.</p></div>
+      {% if user.is_authenticated %}<div class="profile-mini"><div class="avatar">{{ user.first_name|default:user.username|first|upper }}</div><div class="profile-text"><b>{{ user.first_name|default:user.username }}</b><small>{{ user.profile.get_role_display }}</small></div><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="icon-button" title="Sign out" aria-label="Sign out">↗</button></form></div>{% endif %}
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div><span class="eyebrow">COMMUNITY OPERATIONS</span><div class="topbar-title">{% block page_heading %}Good to see you{% endblock %}</div></div>
+      <div class="top-actions"><span class="live-pill"><i></i> Live workspace</span><button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark mode"><span id="themeIcon">☾</span><span class="theme-label">Appearance</span></button></div>
+    </header>
+    <section class="content">
+      {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}<button type="button" onclick="this.parentElement.remove()">×</button></div>{% endfor %}</div>{% endif %}
+      {% block content %}{% endblock %}
+      <footer class="footer">© {% now "Y" %} VolunteerConnect <span>Built for people who show up.</span></footer>
+    </section>
+  </main>
+</div>
+</body></html>

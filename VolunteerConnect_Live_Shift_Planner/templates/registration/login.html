@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Sign in{% endblock %}{% block content %}
+<div class="auth-wrap"><div class="auth-card"><div class="brand-mark large">V</div><span class="eyebrow">WELCOME BACK</span><h1>Good things happen<br>when we work together.</h1><p class="muted">Sign in to manage your volunteer journey.</p>
+<form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary full">Sign in <span>→</span></button></form><p class="auth-foot">New to the community? <a href="{% url 'register' %}">Create an account</a></p></div></div>{% endblock %}
